@@ -49,3 +49,28 @@ nav button.active,nav button:hover{background:linear-gradient(100deg,#4b2608,#1b
 .avatarScreen[data-mode="listening"] .avatarHalo{border-color:#ffd36d!important;box-shadow:0 0 55px #ffcb5b88!important}
 .avatarScreen[data-mode="thinking"] .avatarHalo{border-color:#f1a94a!important}
 @media(max-width:720px){.avatarActions{flex-direction:column}#avatarChatForm{flex-wrap:nowrap}#avatarChatForm input{min-width:0}.avatarLayout{grid-template-columns:1fr}}
+
+/* Avatar personality forge and conversation reports */
+.agentSelectLabel{display:block;color:#ffbd75;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:8px 0}
+.agentSelect{width:100%;background:#100903;border-color:#80501f;color:#ffe4bd}
+.activeAgentInfo{display:grid;gap:4px;padding:9px 11px;margin:8px 0 12px;border:1px solid #684018;border-radius:10px;background:#1a1008}
+.activeAgentInfo b{color:#ffd18b;font-size:13px}.activeAgentInfo span{color:#c6a987;font-size:11px;line-height:1.5}
+.agentCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.agentCard{display:grid;gap:8px;text-align:left;padding:16px;border:1px solid #70451b;border-radius:13px;background:linear-gradient(145deg,#241407,#0d0804);color:#ffe7c5;cursor:pointer}
+.agentCard b{font-size:16px;color:#ffc16d}.agentCard small{color:#c4a47d}.agentCard span{font-size:11px;color:#e4c59d}
+.agentCard.selected{border-color:#ffb13b;box-shadow:0 0 24px #ff8e1e44;background:linear-gradient(145deg,#4b2608,#180d05)}
+.agentForm{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
+.agentForm label{display:grid;gap:7px;color:#d8b98f;font-size:11px}
+.agentForm input,.agentForm select,.agentForm textarea{width:100%;background:#090603;border:1px solid #704216;color:#fff0d6;border-radius:9px;padding:12px;font:inherit}
+.agentForm textarea{min-height:110px;resize:vertical}
+.agentForm .wide{grid-column:1/-1}
+.agentForm button{min-height:44px}
+.agentForm .muted{align-self:center}
+.reportStatus{display:block;margin-top:12px;color:#ffd18b;font-size:12px}
+.reportList{display:grid;gap:12px}
+.reportCard{border:1px solid #70451b;border-radius:12px;padding:16px;background:#100903}
+.reportCard b{display:block;color:#ffc16d;margin-bottom:6px}
+.reportCard small{color:#bfa27e;font-size:10px}
+.reportCard p{white-space:pre-wrap;color:#f0dfc7;font-size:12px;line-height:1.65}
+nav{max-height:70vh;overflow:auto}
+@media(max-width:720px){nav{overflow-x:auto;justify-content:flex-start}nav button{white-space:nowrap;flex:none}.agentForm{grid-template-columns:1fr}.agentForm .wide{grid-column:auto}}
