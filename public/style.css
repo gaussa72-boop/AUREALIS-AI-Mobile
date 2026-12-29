@@ -21,3 +21,31 @@
 @media(max-width:480px){.avatarPortrait{height:340px}}
 
 .avatarAgentSwitch{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;margin:4px 0 10px}.agentChoice{background:#101827;border:1px solid #6b432e;color:#c5d2e2;border-radius:20px;padding:9px 14px;font-size:11px;cursor:pointer}.agentChoice.active{background:#3a2418;border-color:#ff9b45;color:#ffd2a1;box-shadow:0 0 16px #ff8a2433}.avatarPortrait{height:470px;width:min(100%,520px);position:relative}.humanAgent,.particleAgent{position:absolute;inset:0;display:none;place-items:center}.humanAgent.active,.particleAgent.active{display:grid}.humanAgent .avatarSvg{height:100%;width:100%;max-width:360px;position:relative;z-index:2;filter:drop-shadow(0 0 20px #ff8a24aa);animation:avatarFloat 5s ease-in-out infinite}.particleAgent svg{height:100%;width:100%;max-width:360px;overflow:visible;filter:drop-shadow(0 0 25px #ff8a24aa);animation:avatarFloat 4s ease-in-out infinite}.particleBody{animation:particleShimmer 1.8s ease-in-out infinite alternate}.particleAura{animation:particleAura 2.4s ease-in-out infinite alternate;transform-origin:center}@keyframes particleShimmer{from{opacity:.72;filter:brightness(.9)}to{opacity:1;filter:brightness(1.5)}}@keyframes particleAura{to{opacity:.95;transform:scale(1.04)}}.avatarScreen[data-mode="speaking"] .humanAgent .mouthClosed{opacity:0}.avatarScreen[data-mode="speaking"] .humanAgent .mouthOpen{opacity:1;animation:lipSync .19s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.avatarScreen:not([data-mode="speaking"]) .humanAgent .mouthOpen{opacity:0}.avatarScreen[data-mode="speaking"] .particleAgent svg{filter:drop-shadow(0 0 38px #ff9a24);animation:avatarFloat 1.2s ease-in-out infinite}@keyframes lipSync{from{transform:scaleY(.5)}to{transform:scaleY(5)}}@media(max-width:850px){.avatarPortrait{height:390px}}@media(max-width:480px){.avatarPortrait{height:340px}.avatarAgentSwitch{gap:6px}.agentChoice{padding:8px 10px}}
+
+/* AUREALIS premium amber command center */
+:root{--bg:#070503;--panel:#120c07;--line:#684018;--muted:#c0a27d;--text:#fff4df;--orange:#ff9b20;--cyan:#e5a84e}
+body{background:radial-gradient(ellipse at 55% 22%,#3a1c07 0,#130a04 42%,#050403 85%);color:#fff3dd}
+.sidebar{background:linear-gradient(180deg,#100903,#070503);border-right:1px solid #633b13}
+.logo{border-color:#ff9a20;color:#ffc36a;box-shadow:0 0 25px #ff8c1c55}
+nav button.active,nav button:hover{background:linear-gradient(100deg,#4b2608,#1b1007);color:#ffd69a;box-shadow:inset 0 0 0 1px #ff9a20,0 0 22px #ff8a1b22}
+.eyebrow{color:#ffb34e}.status i{background:#ffad36;box-shadow:0 0 12px #ff9c20}.status i,.live{color:#ffbd55}
+.panel,.avatarControls{background:linear-gradient(145deg,#1b1008,#0c0805);border-color:#754617;box-shadow:0 10px 38px #0008}
+.hero{background:radial-gradient(ellipse at 50% 45%,#4a260b,#170d06 62%,#0a0704);border-color:#754617}
+.avatarScreen{background:radial-gradient(ellipse at 50% 45%,#5a2a08 0,#1d1007 48%,#070503 100%);border-color:#9c5b16;box-shadow:inset 0 0 70px #ff9b2022,0 12px 45px #0009}
+.avatarHalo{border-color:#ff9b20!important;box-shadow:0 0 35px #ff8c24aa,inset 0 0 40px #ff8c2433!important}
+.agentChoice,.avatarMode,.iconBtn,.secondary{background:linear-gradient(135deg,#241407,#0d0905);border-color:#754617;color:#ffe1b5}
+.agentChoice.active,.avatarMode.active{background:linear-gradient(135deg,#693307,#281204);border-color:#ffad36;color:#fff0d3;box-shadow:0 0 18px #ff8c1c55}
+.avatarHud{color:#d8b98f}.avatarCaption strong{color:#ffb64f}.avatarWave i{background:#ffab32}
+.send,#makeCode{background:linear-gradient(120deg,#ffc15c,#d96a0b);color:#1b0d02}
+.avatarTalk{width:100%;margin-top:8px;padding:13px;border:1px solid #794719;border-radius:13px;background:#100903dd}
+.avatarTranscript{min-height:42px;max-height:90px;overflow:auto;color:#f5d6a8;font-size:12px;line-height:1.5;padding:6px 4px}
+#avatarChatForm{display:flex;gap:8px;border-top:1px solid #55320f;padding-top:10px}
+#avatarChatForm input{flex:1;background:#090603;border-color:#704216}
+.micLarge{width:46px;height:44px;border-radius:50%;border:1px solid #ffad36;background:radial-gradient(circle,#6b3107,#180b03);color:#ffcf80;font-size:20px;box-shadow:0 0 20px #ff901f66;cursor:pointer}
+.micLarge:hover{transform:scale(1.05);box-shadow:0 0 28px #ff901f99}
+.avatarActions{display:flex;gap:8px;margin-top:10px}.avatarActions button{flex:1}
+.avatarScreen[data-mode="speaking"] .avatarWave i{background:#ffc15a}
+.avatarScreen[data-mode="speaking"] .particleAgent svg{filter:drop-shadow(0 0 45px #ff9a20);animation:avatarFloat .8s ease-in-out infinite}
+.avatarScreen[data-mode="listening"] .avatarHalo{border-color:#ffd36d!important;box-shadow:0 0 55px #ffcb5b88!important}
+.avatarScreen[data-mode="thinking"] .avatarHalo{border-color:#f1a94a!important}
+@media(max-width:720px){.avatarActions{flex-direction:column}#avatarChatForm{flex-wrap:nowrap}#avatarChatForm input{min-width:0}.avatarLayout{grid-template-columns:1fr}}
