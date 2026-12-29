@@ -30,7 +30,7 @@ async function loadAgents(){
   const list=$("#agentCards");if(list)list.innerHTML=agentCache.map(a=>'<button class="agentCard '+(a.id===selectedAgentId?'selected':'')+'" data-agent-id="'+esc(a.id)+'"><b>'+esc(a.name)+'</b><small>'+esc(a.role)+' · '+esc(a.voiceStyle)+'</small><span>'+esc(a.design||"Spirituelles Avatar-Design")+'</span></button>').join("");
   const detail=agentCache.find(a=>a.id===selectedAgentId);if($("#activeAgentName"))$("#activeAgentName").textContent=detail?detail.name:"AUREALIS";
   if($("#activeAgentDescription"))$("#activeAgentDescription").textContent=detail?detail.description||detail.prompt:"";
-  $("#agentCards [data-agent-id]").forEach(b=>b.addEventListener("click",()=>selectAgent(b.dataset.agentId)));
+  $$("#agentCards [data-agent-id]").forEach(b=>b.addEventListener("click",()=>selectAgent(b.dataset.agentId)));
  }catch(e){if($("#agentCards"))$("#agentCards").textContent="Agenten konnten nicht geladen werden: "+e.message;}
 }
 function selectAgent(id){selectedAgentId=id;const a=agentCache.find(x=>x.id===id);if($("#avatarAgentSelect"))$("#avatarAgentSelect").value=id;if($("#activeAgentName"))$("#activeAgentName").textContent=a?.name||"AUREALIS";if($("#activeAgentDescription"))$("#activeAgentDescription").textContent=a?.description||a?.prompt||"";loadAgents();}
