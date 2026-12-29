@@ -10,7 +10,11 @@ const OPENAI_API_KEY=process.env.OPENAI_API_KEY||"";
 const OPENAI_MODEL=process.env.OPENAI_MODEL||"gpt-4.1-mini";
 const devices=new Map(),pairings=new Map(),commands=new Map(),audit=[];
 const conversations=new Map();
-const reports=[];\nconst agents=new Map([\n ["aurealis",{id:"aurealis",name:"AUREALIS",role:"Master-Assistentin",voiceStyle:"ruhig, klar und warm",design:"Goldene Lebensblume",description:"Zentrale deutschsprachige Master-KI für Planung, Wissen, Programmierung und kreative Arbeit.",prompt:"Du bist AUREALIS, der zentrale Master-Assistent. Sei warm, präzise, strukturiert und transparent."}],\n ["jaufrey",{id:"jaufrey",name:"Jaufrey",role:"Persönlicher KI-Agent",voiceStyle:"freundlich, souverän und dialogorientiert",design:"Kosmischer Sternenavatar",description:"Eigenständiges Agentenprofil für persönliche Gespräche, Ideenentwicklung und Projektbegleitung.",prompt:"Du bist Jaufrey, ein eigenständiger persönlicher KI-Agent. Sei freundlich, souverän, aufmerksam und kreativ. Unterscheide klar zwischen Fakten, Vermutungen und Ideen."}]\n]);
+const reports=[];
+const agents=new Map([
+ ["aurealis",{id:"aurealis",name:"AUREALIS",role:"Master-Assistentin",voiceStyle:"ruhig, klar und warm",design:"Goldene Lebensblume",description:"Zentrale deutschsprachige Master-KI für Planung, Wissen, Programmierung und kreative Arbeit.",prompt:"Du bist AUREALIS, der zentrale Master-Assistent. Sei warm, präzise, strukturiert und transparent."}],
+ ["jaufrey",{id:"jaufrey",name:"Jaufrey",role:"Persönlicher KI-Agent",voiceStyle:"freundlich, souverän und dialogorientiert",design:"Kosmischer Sternenavatar",description:"Eigenständiges Agentenprofil für persönliche Gespräche, Ideenentwicklung und Projektbegleitung.",prompt:"Du bist Jaufrey, ein eigenständiger persönlicher KI-Agent. Sei freundlich, souverän, aufmerksam und kreativ. Unterscheide klar zwischen Fakten, Vermutungen und Ideen."}]
+]);
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json"};
 const json=(res,status,data)=>{res.writeHead(status,{"content-type":"application/json; charset=utf-8","cache-control":"no-store"});res.end(JSON.stringify(data));};
 const body=async req=>{let s="";for await(const c of req)s+=c;if(s.length>1e6)throw Error("Body too large");return s?JSON.parse(s):{};};
@@ -46,7 +50,7 @@ const server=http.createServer(async(req,res)=>{
   if(!auth(req))return json(res,401,{error:"ADMIN_TOKEN erforderlich, um Agentenprofile anzulegen."});
   const b=await body(req),name=String(b.name||"").trim().slice(0,48),role=String(b.role||"").trim().slice(0,80),description=String(b.description||"").trim().slice(0,1200);
   if(!name||!role||!description)return json(res,400,{error:"Name, Rolle und Beschreibung sind erforderlich."});
-  let id=name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,36)||crypto.randomUUID().slice(0,8);
+  let id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,36)||crypto.randomUUID().slice(0,8);
   if(agents.has(id))id=id+"-"+crypto.randomUUID().slice(0,5);
   const agent={id,name,role,voiceStyle:String(b.voiceStyle||"klar und freundlich").slice(0,80),design:String(b.design||"Goldene Lebensblume").slice(0,80),description,prompt:"Verkörpere die beschriebene Rolle. Antworte hilfreich, eigenständig und transparent. Behaupte keine Fähigkeiten oder Handlungen, die nicht verfügbar sind."};
   agents.set(id,agent);log("agent.created",{id,name,role});return json(res,201,{agent});
@@ -57,16 +61,16 @@ const server=http.createServer(async(req,res)=>{
    const b=await body(req),id=String(b.conversationId||"").slice(0,120),history=conversations.get(id)||[];
    if(!history.length)return json(res,404,{error:"Für diese Gesprächs-ID ist kein Gesprächsverlauf im aktuellen Serverlauf vorhanden."});
    if(!OPENAI_API_KEY)return json(res,503,{error:"OPENAI_API_KEY fehlt; Gesprächsberichte benötigen das KI-Backend."});
-   const transcript=history.map(m=>(m.role==="user"?"Nutzer":"Assistent")+": "+String(m.content||"")).join("\\n").slice(-18000);
-   const rr=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"authorization":"Bearer "+OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:OPENAI_MODEL,instructions:"Erstelle einen sachlichen deutschsprachigen Gesprächsbericht. Gliedere in: Kurzüberblick, behandelte Themen, wichtige Aussagen/Antworten, Entscheidungen und Zusagen, offene Fragen und nächste Schritte. Erfinde nichts; kennzeichne Unklarheiten. Zitiere keine sensiblen Geheimnisse.",input:[{role:"user",content:"Erstelle einen Bericht aus diesem tatsächlichen Gesprächsverlauf:\\n\\n"+transcript}]})});
+   const transcript=history.map(m=>(m.role==="user"?"Nutzer":"Assistent")+": "+String(m.content||"")).join("\n").slice(-18000);
+   const rr=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"authorization":"Bearer "+OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:OPENAI_MODEL,instructions:"Erstelle einen sachlichen deutschsprachigen Gesprächsbericht. Gliedere in: Kurzüberblick, behandelte Themen, wichtige Aussagen/Antworten, Entscheidungen und Zusagen, offene Fragen und nächste Schritte. Erfinde nichts; kennzeichne Unklarheiten. Zitiere keine sensiblen Geheimnisse.",input:[{role:"user",content:"Erstelle einen Bericht aus diesem tatsächlichen Gesprächsverlauf:\n\n"+transcript}]})});
    const data=await rr.json();if(!rr.ok)return json(res,502,{error:data.error?.message||"Bericht konnte nicht erstellt werden."});
-   const content=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\\n");
+   const content=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n");
    if(!content)return json(res,502,{error:"Das KI-Modell lieferte keinen Berichtstext."});
    const report={id:crypto.randomUUID(),title:"Gesprächsbericht · "+new Date().toLocaleDateString("de-DE"),createdAt:new Date().toISOString(),content,conversationId:id};
    reports.unshift(report);return json(res,201,{report});
   }catch(e){return json(res,400,{error:e.message});}
  }
-\n if(req.method==="POST"&&u.pathname==="/api/pairing"){
+ if(req.method==="POST"&&u.pathname==="/api/pairing"){
   if(!auth(req))return json(res,401,{error:"Admin-Freigabe erforderlich. ADMIN_TOKEN in Render setzen."});
   const b=await body(req),code=String(Math.floor(100000+Math.random()*900000));pairings.set(code,{name:String(b.name||"Neues Gerät").slice(0,80),platform:String(b.platform||"unknown").slice(0,40),expires:Date.now()+5*60*1000});return json(res,200,{code,expiresInSeconds:300});
  }
