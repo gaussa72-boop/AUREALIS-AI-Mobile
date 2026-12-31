@@ -5,6 +5,7 @@ on:
     paths:
       - "server.js"
       - "public/index.html"
+      - "public/app.js"
       - "test/**"
       - "package.json"
       - ".github/workflows/avatar-catalog.yml"
