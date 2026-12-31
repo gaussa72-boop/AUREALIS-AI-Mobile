@@ -1,0 +1,23 @@
+name: AUREALIS avatar catalog checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server.js"
+      - "public/index.html"
+      - "test/**"
+      - "package.json"
+      - ".github/workflows/avatar-catalog.yml"
+  pull_request:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check server.js
+      - run: node --check public/app.js
+      - run: npm test
