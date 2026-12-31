@@ -35,7 +35,7 @@ const server=http.createServer(async(req,res)=>{
    if(!OPENAI_API_KEY)return json(res,503,{error:"OPENAI_API_KEY fehlt in Render Environment."});
    const agent=agents.get(String(b.agentId||"aurealis"))||agents.get("aurealis");
    const instructions=systemPrompt+"\\n\\nAktive Agenten-Persönlichkeit: "+agent.name+". Rolle: "+agent.role+". Sprechstil: "+agent.voiceStyle+". Design: "+agent.design+". Beschreibung: "+agent.description+". Antworte auf Deutsch, natürlich und dialogorientiert. Unterbrich den Nutzer nicht; reagiere auf Unterbrechungen. Behaupte keine Fähigkeiten, die nicht verfügbar sind.";
-   const rr=await fetch("https://api.openai.com/v1/realtime/client_secrets",{method:"POST",headers:{authorization:"Bearer "+OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({session:{type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1",instructions,audio:{input:{transcription:{model:"gpt-live-transcribe",language:"de"},turn_detection:{type:"semantic_vad"}},output:{voice:"marin"}}}})});
+   const rr=await fetch("https://api.openai.com/v1/realtime/client_secrets",{method:"POST",headers:{authorization:"Bearer "+OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({session:{type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1",instructions,audio:{input:{transcription:{model:"gpt-live-transcribe",languages:["de"]},turn_detection:{type:"semantic_vad"}},output:{voice:"marin"}}}})});
    const data=await rr.json();
    if(!rr.ok)return json(res,502,{error:data.error?.message||"Realtime-Sitzung konnte nicht initialisiert werden."});
    const secret=data.value||data.client_secret?.value;
