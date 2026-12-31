@@ -40,4 +40,43 @@ async function loadReports(){try{const r=await api("/api/reports");const list=$(
 $("#generateReport")?.addEventListener("click",async()=>{const out=$("#reportStatus");if(out)out.textContent="Bericht wird aus dem aktuellen Gespräch erstellt …";try{const r=await api("/api/reports/generate",{method:"POST",body:JSON.stringify({conversationId})});if(out)out.textContent="Bericht erstellt: "+r.report.title;await loadReports();}catch(e){if(out)out.textContent="Bericht fehlgeschlagen: "+e.message;}});
 $("#refreshReports")?.addEventListener("click",loadReports);
 
-if(location.hash==="#avatar")showTab("avatar");setAgent("human");setAvatarMode("idle");refresh();loadAgents();loadReports();window.setInterval(refresh,15000);
+
+let realtimePc=null,realtimeStream=null,realtimeChannel=null,realtimeAudio=null,realtimeActive=false;
+async function startRealtime(){
+ const button=$("#realtimeToggle");
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw Error("WebRTC oder Mikrofon ist in diesem Browser nicht verfügbar.");
+  button.disabled=true;button.textContent="Verbinde …";
+  const token=await api("/api/realtime/token",{method:"POST",body:JSON.stringify({agentId:selectedAgentId})});
+  realtimeStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  realtimePc=new RTCPeerConnection();
+  realtimeAudio=new Audio();realtimeAudio.autoplay=true;
+  realtimePc.ontrack=e=>{realtimeAudio.srcObject=e.streams[0];};
+  realtimeStream.getTracks().forEach(track=>realtimePc.addTrack(track,realtimeStream));
+  realtimeChannel=realtimePc.createDataChannel("oai-events");
+  realtimeChannel.onmessage=async e=>{
+   let ev;try{ev=JSON.parse(e.data);}catch{return;}
+   if(ev.type==="input_audio_buffer.speech_started"){setAvatarMode("listening");}
+   if(ev.type==="response.created"){setAvatarMode("thinking");}
+   if(ev.type==="response.output_audio.delta"||ev.type==="response.output_audio_transcript.delta"){setAvatarMode("speaking");}
+   if(ev.type==="response.output_audio_transcript.done"&&ev.transcript){const t=ev.transcript;addMessage(t,"ai");$("#avatarTranscript").textContent="AUREALIS: "+t;await api("/api/realtime/transcript",{method:"POST",body:JSON.stringify({conversationId,role:"assistant",text:t})}).catch(()=>{});}
+   if(ev.type==="conversation.item.input_audio_transcription.completed"&&ev.transcript){const t=ev.transcript;$("#avatarTranscript").textContent="Du: "+t;addMessage(t,"user");await api("/api/realtime/transcript",{method:"POST",body:JSON.stringify({conversationId,role:"user",text:t})}).catch(()=>{});}
+   if(ev.type==="response.done"){setAvatarMode("idle");}
+   if(ev.type==="error"){setAvatarMode("idle");$("#avatarTranscript").textContent="Realtime-Fehler: "+(ev.error?.message||"Unbekannter Fehler");}
+  };
+  const offer=await realtimePc.createOffer();await realtimePc.setLocalDescription(offer);
+  await new Promise((resolve,reject)=>{if(realtimePc.iceGatheringState==="complete")return resolve();const timer=setTimeout(()=>reject(Error("ICE-Verbindung dauerte zu lange.")),12000);realtimePc.addEventListener("icegatheringstatechange",()=>{if(realtimePc.iceGatheringState==="complete"){clearTimeout(timer);resolve();}});});
+  const response=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+token.value,"Content-Type":"application/sdp"},body:realtimePc.localDescription.sdp});
+  if(!response.ok)throw Error("Realtime-Verbindung abgelehnt ("+response.status+").");
+  const answer=await response.text();await realtimePc.setRemoteDescription({type:"answer",sdp:answer});
+  realtimeActive=true;button.textContent="Echtzeitgespräch beenden";$("#avatarTranscript").textContent="Verbunden. Du kannst jetzt direkt sprechen.";setAvatarMode("listening");
+ }catch(e){stopRealtime();$("#avatarTranscript").textContent="Echtzeit nicht verfügbar: "+e.message;button.textContent="Echtzeitgespräch starten";addMessage("Echtzeitverbindung: "+e.message,"ai");}
+ finally{button.disabled=false;}
+}
+function stopRealtime(){
+ if(realtimeChannel)try{realtimeChannel.close();}catch{}if(realtimePc)try{realtimePc.close();}catch{}if(realtimeStream)realtimeStream.getTracks().forEach(t=>t.stop());if(realtimeAudio){realtimeAudio.pause();realtimeAudio.srcObject=null;}
+ realtimePc=null;realtimeChannel=null;realtimeStream=null;realtimeAudio=null;realtimeActive=false;
+ const b=$("#realtimeToggle");if(b){b.textContent="Echtzeitgespräch starten";b.disabled=false;}setAvatarMode("idle");
+}
+$("#realtimeToggle")?.addEventListener("click",()=>realtimeActive?stopRealtime():startRealtime());
+\nif(location.hash==="#avatar")showTab("avatar");setAgent("human");setAvatarMode("idle");refresh();loadAgents();loadReports();window.setInterval(refresh,15000);
