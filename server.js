@@ -29,6 +29,23 @@ const server=http.createServer(async(req,res)=>{
  const u=new URL(req.url,"http://localhost");
  if(req.method==="GET"&&u.pathname==="/healthz")return json(res,200,{ok:true,service:"AUREALIS-AI-Mobile",time:new Date().toISOString()});
  if(req.method==="GET"&&u.pathname==="/api/status")return json(res,200,{ok:true,service:"AUREALIS JARVIS",aiConfigured:!!OPENAI_API_KEY,model:OPENAI_MODEL,devices:[...devices.values()].map(({tokenHash,...d})=>d),pendingCommands:[...commands.values()].filter(c=>c.status==="pending").length});
+ if(req.method==="POST"&&u.pathname==="/api/realtime/token"){
+  try{
+   const b=await body(req);
+   if(!OPENAI_API_KEY)return json(res,503,{error:"OPENAI_API_KEY fehlt in Render Environment."});
+   const agent=agents.get(String(b.agentId||"aurealis"))||agents.get("aurealis");
+   const instructions=systemPrompt+"\\n\\nAktive Agenten-Persönlichkeit: "+agent.name+". Rolle: "+agent.role+". Sprechstil: "+agent.voiceStyle+". Design: "+agent.design+". Beschreibung: "+agent.description+". Antworte auf Deutsch, natürlich und dialogorientiert. Unterbrich den Nutzer nicht; reagiere auf Unterbrechungen. Behaupte keine Fähigkeiten, die nicht verfügbar sind.";
+   const rr=await fetch("https://api.openai.com/v1/realtime/client_secrets",{method:"POST",headers:{authorization:"Bearer "+OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({session:{type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1",instructions,audio:{input:{turn_detection:{type:"semantic_vad"}},output:{voice:"marin"}}}})});
+   const data=await rr.json();
+   if(!rr.ok)return json(res,502,{error:data.error?.message||"Realtime-Sitzung konnte nicht initialisiert werden."});
+   const secret=data.value||data.client_secret?.value;
+   if(!secret)return json(res,502,{error:"OpenAI lieferte kein kurzlebiges Sitzungstoken."});
+   return json(res,200,{value:secret,expires_at:data.expires_at||data.client_secret?.expires_at||null});
+  }catch(e){return json(res,400,{error:e.message});}
+ }
+ if(req.method==="POST"&&u.pathname==="/api/realtime/transcript"){
+  try{const b=await body(req),id=String(b.conversationId||"").slice(0,100),role=b.role==="assistant"?"assistant":"user",content=String(b.text||"").slice(0,6000);if(!id||!content.trim())return json(res,400,{error:"conversationId und Text sind erforderlich"});const history=conversations.get(id)||[];history.push({role,content});conversations.set(id,history.slice(-24));return json(res,200,{ok:true});}catch(e){return json(res,400,{error:e.message});}
+ }
  if(req.method==="POST"&&u.pathname==="/api/chat"){
   try{
    const b=await body(req),prompt=String(b.message||"").slice(0,6000);
