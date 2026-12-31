@@ -79,4 +79,5 @@ function stopRealtime(){
  const b=$("#realtimeToggle");if(b){b.textContent="Echtzeitgespräch starten";b.disabled=false;}setAvatarMode("idle");
 }
 $("#realtimeToggle")?.addEventListener("click",()=>realtimeActive?stopRealtime():startRealtime());
-\nif(location.hash==="#avatar")showTab("avatar");setAgent("human");setAvatarMode("idle");refresh();loadAgents();loadReports();window.setInterval(refresh,15000);
+
+if(location.hash==="#avatar")showTab("avatar");setAgent("human");setAvatarMode("idle");refresh();loadAgents();loadReports();window.setInterval(refresh,15000);
