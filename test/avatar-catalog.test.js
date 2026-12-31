@@ -15,3 +15,10 @@ test("personality page documents all eleven characters", () => {
     assert.ok(html.includes(name), "missing UI label " + name);
   }
 });
+
+test("each CharacterVerse persona has an individual avatar visual identity", () => {
+  const app = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  for (const id of ids) assert.ok(app.includes('"'+id+'"'), "missing avatar identity " + id);
+  assert.ok(app.includes("renderPersonaAvatar"), "avatar renderer missing");
+  assert.ok(app.includes("personaAvatarVisual"), "avatar visual component missing");
+});
