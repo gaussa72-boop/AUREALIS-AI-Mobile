@@ -74,3 +74,23 @@ nav button.active,nav button:hover{background:linear-gradient(100deg,#4b2608,#1b
 .reportCard p{white-space:pre-wrap;color:#f0dfc7;font-size:12px;line-height:1.65}
 nav{max-height:70vh;overflow:auto}
 @media(max-width:720px){nav{overflow-x:auto;justify-content:flex-start}nav button{white-space:nowrap;flex:none}.agentForm{grid-template-columns:1fr}.agentForm .wide{grid-column:auto}}
+
+/* Individuelle Agenten-Avatare: farblich und symbolisch je Persönlichkeit */
+.agentPortrait{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--agent-color);background:radial-gradient(circle,var(--agent-color)22,#17100b 72%);box-shadow:0 0 18px color-mix(in srgb,var(--agent-color) 45%,transparent);margin-bottom:3px}
+.agentPortrait:before,.agentPortrait:after{content:"";position:absolute;inset:5px;border:1px dashed var(--agent-color);border-radius:50%;opacity:.55}
+.agentPortrait:after{inset:13px;border-style:solid;transform:rotate(45deg);border-radius:35%}
+.agentPortrait b{font-size:25px;color:var(--agent-color);z-index:1;text-shadow:0 0 14px var(--agent-color)}
+.agentCard{grid-template-columns:54px 1fr;align-items:center}
+.agentCard small,.agentCard>span:not(.agentPortrait){grid-column:2}
+.agentCard .agentPortrait{grid-row:1/4}
+.personaAvatarVisual{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--agent-color);text-align:center;pointer-events:none;animation:personaFloat 4s ease-in-out infinite}
+.personaAvatarVisual[hidden]{display:none}
+.personaCore{width:min(62vw,240px);height:min(62vw,240px);max-width:240px;max-height:240px;border-radius:50%;display:grid;place-items:center;position:relative;border:2px solid var(--agent-color);background:radial-gradient(circle,var(--agent-color)24, #17100b 72%);box-shadow:0 0 40px color-mix(in srgb,var(--agent-color) 48%,transparent),inset 0 0 35px color-mix(in srgb,var(--agent-color) 25%,transparent)}
+.personaCore:before,.personaCore:after{content:"";position:absolute;inset:-18px;border:1px dashed var(--agent-color);border-radius:50%;opacity:.65;animation:personaSpin 18s linear infinite}
+.personaCore:after{inset:18px;border-style:solid;transform:rotate(45deg);border-radius:38%;animation-direction:reverse}
+.personaGlyph{font-size:clamp(72px,18vw,112px);line-height:1;text-shadow:0 0 24px var(--agent-color);z-index:1}
+.personaAvatarVisual strong{font-size:20px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 15px var(--agent-color)}
+.personaAvatarVisual small{font-size:11px;color:#f3d9b4;max-width:80%;line-height:1.5}
+.avatarPortrait:has(.personaAvatarVisual:not([hidden])) .humanAgent,.avatarPortrait:has(.personaAvatarVisual:not([hidden])) .particleAgent{display:none}
+@keyframes personaSpin{to{transform:rotate(360deg)}}
+@keyframes personaFloat{50%{transform:translateY(-5px)}}
