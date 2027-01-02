@@ -22,3 +22,13 @@ test("each CharacterVerse persona has an individual avatar visual identity", () 
   assert.ok(app.includes("renderPersonaAvatar"), "avatar renderer missing");
   assert.ok(app.includes("personaAvatarVisual"), "avatar visual component missing");
 });
+
+test("CharacterVerse personas are selectable in the main hologram avatar view", () => {
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
+  assert.ok(html.includes('id="avatarAgentPicker"'));
+  assert.ok(app.includes("function renderAvatarPicker"));
+  assert.ok(app.includes("data-avatar-id"));
+  assert.ok(app.includes("renderPersonaAvatar(a)"));
+  assert.ok(app.includes('id==="jaufrey"'));
+});
