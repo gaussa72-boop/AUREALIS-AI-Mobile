@@ -25,7 +25,7 @@ $("#refreshAdmin")?.addEventListener("click",async()=>{try{const r=await api("/a
 
 function renderAvatarPicker(){
  const picker=$("#avatarAgentPicker");if(!picker)return;
- picker.innerHTML=agentCache.filter(a=>["aurealis","jaufrey","ate_rea","aite","ionos","shea","aleron","urlichta","kaelor","talaris","elya-var","ilyra","teren"].includes(a.id)).map(a=>'<button type="button" class="avatarPick '+(a.id===selectedAgentId?"active":"")+'" data-avatar-id="'+esc(a.id)+'" style="--agent-color:'+avatarColor(a.id)+'"><span class="avatarPickOrb">'+esc(avatarGlyph(a.id))+'</span><b>'+esc(a.name)+'</b><small>'+esc(a.role)+'</small></button>').join("");
+ picker.innerHTML=agentCache.filter(a=>["aurealis","jaufrey","ate_rea","aite","ionos","shea","aleron","urlichta","kaelor","talaris","elya-var","ilyra","teren"].includes(a.id)).map(a=>'<button type="button" class="avatarPick '+(a.id===selectedAgentId?"active":"")+'" data-avatar-id="'+esc(a.id)+'" style="--agent-color:'+avatarColor(a.id)+'"><span class="avatarPickOrb">'+personaFaceSvg(a.id,a.name,avatarColor(a.id))+'</span><b>'+esc(a.name)+'</b><small>'+esc(a.role)+'</small></button>').join("");
  picker.querySelectorAll("[data-avatar-id]").forEach(b=>b.addEventListener("click",()=>selectAgent(b.dataset.avatarId)));
 }
 async function loadAgents(){
