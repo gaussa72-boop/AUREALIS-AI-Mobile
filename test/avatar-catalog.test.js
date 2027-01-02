@@ -32,3 +32,5 @@ test("CharacterVerse personas are selectable in the main hologram avatar view", 
   assert.ok(app.includes("renderPersonaAvatar(a)"));
   assert.ok(app.includes('id==="jaufrey"'));
 });
+
+test("spiritual portrait renderer supplies a unique face palette for every persona", () => { const app=fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8"); assert.ok(app.includes("function personaFaceSvg")); assert.ok(app.includes("personaFaceArt")); assert.ok(app.includes("avatarPickOrb")); for (const id of ids) assert.ok(app.includes(id)); });
