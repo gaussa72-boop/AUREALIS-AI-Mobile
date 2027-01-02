@@ -42,28 +42,41 @@ async function loadAgents(){
 }
 function avatarColor(id){return {"aurealis":"#ffad36","jaufrey":"#79baff","ate_rea":"#f4d36a","aite":"#9ce9e1","ionos":"#7daaff","shea":"#f2a0c8","aleron":"#cbd5e1","urlichta":"#f5d36a","kaelor":"#4f8fc9","talaris":"#b6c4d5","elya-var":"#4eaf83","ilyra":"#a78bfa","teren":"#c87945"}[id]||"#d9a441";}
 function avatarGlyph(id){return {"aurealis":"✧","jaufrey":"◈","ate_rea":"☼","aite":"◇","ionos":"✦","shea":"❀","aleron":"⬡","urlichta":"☀","kaelor":"⚓","talaris":"◷","elya-var":"⌁","ilyra":"✧","teren":"⚒"}[id]||"✧";}
+function personaFaceSvg(id,name,color){
+ const p={
+  aurealis:{skin:"#f6b08a",hair:"#ffc078",hair2:"#9d4c27",eye:"#5b3540",style:"long",mark:"✧"},
+  jaufrey:{skin:"#d8a17e",hair:"#27394d",hair2:"#101b2c",eye:"#8dd5ff",style:"short",mark:"◈"},
+  ate_rea:{skin:"#d9a77f",hair:"#f0d18a",hair2:"#9b6d38",eye:"#8c6138",style:"long",mark:"☼"},
+  aite:{skin:"#e5c4a4",hair:"#b8dcd4",hair2:"#4f8d8a",eye:"#4faaa7",style:"wave",mark:"◇"},
+  ionos:{skin:"#c98e73",hair:"#536fbc",hair2:"#202d62",eye:"#9fc7ff",style:"short",mark:"✦"},
+  shea:{skin:"#edc0b4",hair:"#d78cb9",hair2:"#713d70",eye:"#a65d9c",style:"wave",mark:"❀"},
+  aleron:{skin:"#d6b69b",hair:"#c5cbd7",hair2:"#687487",eye:"#aabbd0",style:"short",mark:"⬡"},
+  urlichta:{skin:"#e7b77e",hair:"#f5d76f",hair2:"#b27a2d",eye:"#9b6b27",style:"long",mark:"☀"},
+  kaelor:{skin:"#b98062",hair:"#4e8fc9",hair2:"#183b61",eye:"#8dc9ee",style:"short",mark:"⚓"},
+  talaris:{skin:"#d4b8a0",hair:"#b6c4d5",hair2:"#647b91",eye:"#b9d8e8",style:"wave",mark:"◷"},
+  "elya-var":{skin:"#bd987b",hair:"#4eaf83",hair2:"#205c4c",eye:"#9be2bd",style:"wave",mark:"⌁"},
+  ilyra:{skin:"#e0b1aa",hair:"#a78bfa",hair2:"#514078",eye:"#d1baff",style:"long",mark:"✧"},
+  teren:{skin:"#c78c68",hair:"#c87945",hair2:"#63341f",eye:"#e8b17c",style:"short",mark:"⚒"}
+ }[id]||{skin:"#e5b18d",hair:color,hair2:"#302030",eye:color,style:"wave",mark:"✧"};
+ const hair=p.style==="short"?"M92 176 Q67 58 180 47 Q294 58 268 181 L251 150 Q236 105 205 96 Q163 122 112 108Z":p.style==="wave"?"M86 180 Q52 55 180 42 Q310 53 274 183 L290 315 Q263 385 224 394 L238 281 Q260 211 242 143 Q203 111 174 119 Q139 146 117 131 Q98 190 116 278 L130 393 Q83 370 70 308Z":"M82 183 Q53 50 180 42 Q307 50 278 183 L292 334 Q270 390 229 400 L243 272 Q263 191 240 135 Q205 103 173 116 Q137 142 117 128 Q96 190 116 278 L130 400 Q82 372 68 309Z";
+ return '<svg class="personaFaceArt" viewBox="0 0 360 440" role="img" aria-label="'+esc(name)+' spirituelles Avatar-Porträt"><defs><radialGradient id="faceSkin" cx="48%" cy="35%" r="68%"><stop stop-color="#ffe4c8"/><stop offset=".48" stop-color="'+p.skin+'"/><stop offset="1" stop-color="#75483f"/></radialGradient><linearGradient id="faceHair" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0d4"/><stop offset=".34" stop-color="'+p.hair+'"/><stop offset="1" stop-color="'+p.hair2+'"/></linearGradient><filter id="faceGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#faceGlow)"><path d="'+hair+'" fill="url(#faceHair)" stroke="'+color+'" stroke-width="2"/><path d="M111 143 Q115 84 180 77 Q245 84 249 143 L241 251 Q234 315 180 337 Q126 315 119 251Z" fill="url(#faceSkin)" stroke="#ffe0bd" stroke-width="2"/><path d="M111 157 Q89 103 140 70 Q205 31 259 99 Q235 91 215 100 Q166 127 119 119Z" fill="url(#faceHair)" stroke="'+color+'" stroke-width="2"/><path d="M126 194 Q147 177 165 193 M195 193 Q215 177 234 194" fill="none" stroke="#573a39" stroke-width="5" stroke-linecap="round"/><ellipse cx="147" cy="205" rx="9" ry="6" fill="'+p.eye+'"/><ellipse cx="216" cy="205" rx="9" ry="6" fill="'+p.eye+'"/><circle cx="149" cy="203" r="2.5" fill="#fff"/><circle cx="218" cy="203" r="2.5" fill="#fff"/><path d="M181 208 Q169 241 181 247" fill="none" stroke="#ad6657" stroke-width="3" stroke-linecap="round"/><path d="M155 270 Q180 257 205 270 Q180 290 155 270Z" fill="#8f4c58" stroke="#f6c2b0" stroke-width="2"/><path d="M154 272 Q180 279 206 272" fill="none" stroke="#fff0e8" stroke-width="2"/><path d="M145 312 Q180 326 215 312 L248 410 L112 410Z" fill="url(#faceHair)" opacity=".38" stroke="'+color+'" stroke-width="2"/><path d="M180 64 L180 88" stroke="'+color+'" stroke-width="2"/><circle cx="180" cy="62" r="7" fill="'+color+'" stroke="#fff0c9"/></g><path d="M180 18V418 M22 220H338" stroke="'+color+'" opacity=".2" stroke-dasharray="4 10"/></svg>';
+}
 function renderPersonaAvatar(agent){
  const portrait=$("#avatarPortrait"),visual=$("#personaAvatarVisual"),face=$("#jaufreyFace");
  if(!portrait)return;
  const id=agent?.id||"aurealis";
  if(id==="aurealis"){if(visual)visual.hidden=true;if(face)face.hidden=true;$("#humanAgent")?.classList.add("active");$("#particleAgent")?.classList.remove("active");$("#avatarScreen").dataset.persona="aurealis";return;}
  $("#humanAgent")?.classList.remove("active");$("#particleAgent")?.classList.remove("active");
- if(face)face.hidden=id!=="jaufrey";
+ if(face)face.hidden=true;
  let layer=visual;
  if(!layer){layer=document.createElement("div");layer.id="personaAvatarVisual";layer.className="personaAvatarVisual";portrait.append(layer);}
  const color=avatarColor(id);
- layer.style.setProperty("--agent-color",color);
- layer.dataset.persona=id;
- if(id==="jaufrey"){
-   layer.hidden=true;
- }else{
-   layer.innerHTML='<div class="personaHoloFrame"><div class="personaOrbit"></div><svg class="personaHoloFigure" viewBox="0 0 360 440" role="img" aria-label="'+esc(agent?.name||"CharacterVerse Avatar")+' Hologramm"><defs><linearGradient id="personaBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".92"/><stop offset="1" stop-color="#101a2b" stop-opacity=".35"/></linearGradient><filter id="personaGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#personaGlow)" stroke="'+color+'" stroke-width="2" fill="url(#personaBody)"><path d="M180 48 C130 48 110 86 116 137 C120 174 145 194 180 198 C215 194 240 174 244 137 C250 86 230 48 180 48Z"/><path d="M116 214 Q180 185 244 214 L286 405 Q180 432 74 405Z"/><path d="M122 235 L62 365 M238 235 L298 365" fill="none" stroke-width="15" stroke-linecap="round"/><path d="M142 130 Q180 145 218 130" fill="none" stroke-width="3"/><path d="M151 164 Q180 178 209 164" fill="none" stroke-width="3"/></g><path d="M180 20V420 M30 220H330" stroke="'+color+'" opacity=".22" stroke-dasharray="4 10"/></svg><div class="personaGlyph">'+esc(avatarGlyph(id))+'</div></div><strong>'+esc(agent?.name||"Avatar")+'</strong><small>'+esc(agent?.role||"CharacterVerse Persönlichkeit")+'</small>';
-   layer.hidden=false;
- }
+ layer.style.setProperty("--agent-color",color);layer.dataset.persona=id;
+ layer.innerHTML='<div class="personaHoloFrame"><div class="personaOrbit"></div>'+personaFaceSvg(id,agent?.name||"Avatar",color)+'<div class="personaGlyph">'+esc(avatarGlyph(id))+'</div></div><strong>'+esc(agent?.name||"Avatar")+'</strong><small>'+esc(agent?.role||"CharacterVerse Persönlichkeit")+'</small>';
+ layer.hidden=false;
  $("#avatarScreen").dataset.persona=id;
  const caption=$("#avatarScreen .avatarCaption");if(caption){caption.querySelector("strong").textContent=agent?.name||"AUREALIS";caption.querySelector("span").textContent=agent?.role||"Dein digitaler Begleiter";}
 }
-
 function selectAgent(id){selectedAgentId=id;const a=agentCache.find(x=>x.id===id);if($("#avatarAgentSelect"))$("#avatarAgentSelect").value=id;if($("#activeAgentName"))$("#activeAgentName").textContent=a?.name||"AUREALIS";if($("#activeAgentDescription"))$("#activeAgentDescription").textContent=a?.description||a?.prompt||"";renderPersonaAvatar(a);renderAvatarPicker();loadAgents();}
 $("#avatarAgentSelect")?.addEventListener("change",e=>selectAgent(e.target.value));
 $("#createAgentForm")?.addEventListener("submit",async e=>{e.preventDefault();const data={name:$("#newAgentName").value,role:$("#newAgentRole").value,voiceStyle:$("#newAgentVoice").value,design:$("#newAgentDesign").value,description:$("#newAgentDescription").value};try{const r=await api("/api/agents",{method:"POST",body:JSON.stringify(data)});$("#agentCreateStatus").textContent="Persönlichkeit angelegt: "+r.agent.name;$("#createAgentForm").reset();await loadAgents();selectAgent(r.agent.id);}catch(err){$("#agentCreateStatus").textContent="Fehler: "+err.message;}});
