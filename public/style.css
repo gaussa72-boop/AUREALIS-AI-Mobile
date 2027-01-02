@@ -113,3 +113,12 @@ nav{max-height:70vh;overflow:auto}
 .avatarScreen[data-persona="jaufrey"] #jaufreyFace{display:block}
 @keyframes personaBreath{50%{transform:translateY(-5px) scale(1.015);opacity:.88}}
 @media(max-width:720px){.avatarAgentPicker{grid-template-columns:repeat(3,minmax(0,1fr))}.avatarPick{padding:8px 3px}.avatarPick small{display:none}.personaHoloFrame{height:350px}}
+
+/* Individuelle spirituelle Gesichter im goldenen Hologramm-Stil */
+.personaFaceArt{width:min(100%,340px);height:100%;max-height:380px;overflow:visible;filter:drop-shadow(0 0 20px var(--agent-color));animation:personaBreath 4s ease-in-out infinite}
+.personaHoloFrame{isolation:isolate}
+.personaGlyph{z-index:2;top:17%;font-size:23px;background:rgba(10,8,18,.28);border:1px solid color-mix(in srgb,var(--agent-color) 70%,transparent);border-radius:50%;width:35px;height:35px;display:grid;place-items:center}
+.avatarPickOrb{width:58px;height:58px;overflow:hidden;padding:0}
+.avatarPickOrb .personaFaceArt{width:100%;height:100%;filter:drop-shadow(0 0 5px var(--agent-color));animation:none}
+.avatarPickOrb .personaFaceArt path:last-child{opacity:.08}
+.avatarPick{overflow:hidden}
